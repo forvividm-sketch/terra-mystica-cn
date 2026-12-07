@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="110.8513" viewBox="0 0 128 110.8513" role="img"><title>半身人</title>
+    <defs>
+      <clipPath id="land-halflings-clip"><path d="M32 0H96L128 55.4256 96 110.8513H32L0 55.4256Z"/></clipPath>
+      <radialGradient id="land-halflings-bg" cx="42%" cy="36%" r="68%">
+        <stop offset="0%" stop-color="#cca06e"/><stop offset="100%" stop-color="#8c5e35"/>
+      </radialGradient>
+    </defs>
+    <g clip-path="url(#land-halflings-clip)">
+      <rect x="0" y="0" width="128" height="110.8513" fill="url(#land-halflings-bg)"/>
+      
+        <path d="M-8 64 Q44 44 86 56 T136 48 V120 H-8 Z" fill="#a87646" opacity="0.6"/>
+        <path d="M18 76 Q58 58 112 72 M22 86 Q64 68 114 82" fill="none" stroke="#f2d5a7" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+        <!-- Golden Wheat Sheaves -->
+        <g stroke="#ffe6a3" stroke-width="1.6" stroke-linecap="round">
+          <path d="M42 62 L38 46 M42 62 L43 44 M42 62 L48 47"/>
+          <path d="M82 58 L78 43 M82 58 L83 41 M82 58 L88 44"/>
+        </g>
+      
+    <g transform="translate(64 55)">
+      <circle r="24" fill="#231911" fill-opacity="0.45" stroke="#fae29c" stroke-width="2"/>
+      <polygon points="0,-18 16,-6 10,15 -10,15 -16,-6" fill="#e3b144" stroke="#3b2608" stroke-width="1.8"/>
+      <circle r="6" fill="#fff7cc"/>
+    </g>
+      <path d="M32 0H96L128 55.4256 96 110.8513H32L0 55.4256Z" fill="none" stroke="#241911" stroke-opacity="0.45" stroke-width="3"/>
+      <path d="M2 55.4 L33 2 H95" fill="none" stroke="#fff6dc" stroke-opacity="0.42" stroke-width="1.8"/>
+    </g>
+  </svg>

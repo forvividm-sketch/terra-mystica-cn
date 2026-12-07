@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img"><title>炉城盟誓</title><desc>取得时：火教前进 2 格；永久：建城建筑魔力门槛为 6</desc>
+      <ellipse cx="128" cy="128" rx="102" ry="116" fill="#fceddf" stroke="#b88d35" stroke-width="8"/>
+      <path d="M32 108 A96 108 0 0 1 224 108 Z" fill="#c43e22" stroke="#b88d35" stroke-width="5"/>
+      <ellipse cx="128" cy="128" rx="90" ry="104" fill="none" stroke="#d9b76c" stroke-width="2.5"/>
+      <!-- Cult Step Orbs -->
+      <circle cx="109" cy="68" r="14" fill="#fff4bd" stroke="#781d0d" stroke-width="3.5"/><circle cx="147" cy="68" r="14" fill="#fff4bd" stroke="#781d0d" stroke-width="3.5"/>
+      <text x="128" y="156" text-anchor="middle" font-family="'Songti SC', Georgia, serif" font-size="25" font-weight="700" fill="#5e180b">炉城盟誓</text>
+      <text x="128" y="194" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="18" font-weight="700" fill="#c43e22">火教 +2</text>
+    </svg>

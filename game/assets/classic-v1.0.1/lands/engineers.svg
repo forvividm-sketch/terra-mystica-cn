@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="110.8513" viewBox="0 0 128 110.8513" role="img"><title>工程师</title>
+    <defs>
+      <clipPath id="land-engineers-clip"><path d="M32 0H96L128 55.4256 96 110.8513H32L0 55.4256Z"/></clipPath>
+      <radialGradient id="land-engineers-bg" cx="42%" cy="36%" r="68%">
+        <stop offset="0%" stop-color="#9aa4ad"/><stop offset="100%" stop-color="#5a636b"/>
+      </radialGradient>
+    </defs>
+    <g clip-path="url(#land-engineers-clip)">
+      <rect x="0" y="0" width="128" height="110.8513" fill="url(#land-engineers-bg)"/>
+      
+        <path d="M12 88 L46 32 L76 88 Z" fill="#6b757e" stroke="#353b40" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M56 90 L90 28 L120 90 Z" fill="#636d75" stroke="#353b40" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M28 94 L64 20 L102 94 Z" fill="#828d96" stroke="#2c3238" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M64 20 L102 94 H64 Z" fill="#525b63" opacity="0.65"/>
+        <!-- Snow Caps -->
+        <path d="M64 20 L50 48 L58 44 L64 52 L71 43 L78 48 Z" fill="#f5fbff"/>
+        <path d="M46 32 L37 50 L46 47 L54 51 Z M90 28 L81 47 L90 44 L98 48 Z" fill="#e8f3fa"/>
+      
+    <g transform="translate(64 55)">
+      <circle r="24" fill="#231911" fill-opacity="0.45" stroke="#fae29c" stroke-width="2"/>
+      <polygon points="0,-18 16,-6 10,15 -10,15 -16,-6" fill="#e3b144" stroke="#3b2608" stroke-width="1.8"/>
+      <circle r="6" fill="#fff7cc"/>
+    </g>
+      <path d="M32 0H96L128 55.4256 96 110.8513H32L0 55.4256Z" fill="none" stroke="#241911" stroke-opacity="0.45" stroke-width="3"/>
+      <path d="M2 55.4 L33 2 H95" fill="none" stroke="#fff6dc" stroke-opacity="0.42" stroke-width="1.8"/>
+    </g>
+  </svg>

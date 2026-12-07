@@ -1,0 +1,30 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),{startRoom}=require('./host.cjs');
+test('Fire & Ice mixed-room draft reserves starting terrains and keeps authentication distinct from faction',async t=>{
+  const room=await startRoom({bind:'127.0.0.1',port:0});t.after(()=>room.close());
+  const req=async(endpoint,body,token)=>{
+    const r=await fetch(new URL('api/'+endpoint,room.localUrl),{method:body===undefined?'GET':'POST',headers:{'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},body:body===undefined?undefined:JSON.stringify(body)});
+    return {status:r.status,...await r.json()};
+  };
+  let h=await req('host',{});const ht=h.token;
+  assert.ok(h.scenarios.includes('fire-ice'));
+  const g=await req('join',{code:h.code,seat:'engineers'}),gt=g.token;
+  h=await req('bot-faction',{revision:g.revision,seat:'desert',faction:'dragonlords'},ht);assert.equal(h.status,200);
+  const start={revision:h.revision,scenario:'fire-ice',seed:4,draft:true,settings:{map:'original',final:'outposts',variableOrder:true}};
+  assert.equal((await req('start',start,gt)).status,403);
+  assert.equal((await req('start',{...start,settings:{...start.settings,map:'bogus'}},ht)).status,400);
+  assert.equal((await req('start',{...start,settings:{...start.settings,startTerrains:{yetis:'forest'}}},ht)).status,400);
+  h=await req('start',start,ht);assert.equal(h.status,200);assert.equal(h.draft.scenario,'fire-ice');
+  assert.equal((await req('pick-faction',{revision:h.revision,faction:'yetis',terrain:'forest'},gt)).status,403);
+  assert.equal((await req('pick-faction',{revision:h.revision,faction:'yetis'},ht)).status,400);
+  let r=await req('pick-faction',{revision:h.revision,faction:'yetis',terrain:'forest'},ht);assert.equal(r.status,200);
+  assert.equal(r.draft.startTerrains.yetis,'forest');assert.ok(!r.draft.available.includes('witches'));
+  const reconnect=await req('state',undefined,gt);assert.deepEqual(reconnect.draft.startTerrains,r.draft.startTerrains);
+  assert.equal((await req('pick-faction',{revision:h.revision,faction:'engineers'},gt)).status,409);
+  assert.equal((await req('pick-faction',{revision:r.revision,faction:'witches'},gt)).status,400);
+  r=await req('pick-faction',{revision:r.revision,faction:'engineers'},gt);assert.equal(r.status,200);
+  assert.deepEqual(r.state.order,['yetis','engineers','dragonlords']);assert.equal(r.playingAs,'engineers');
+  assert.equal(r.state.players.yetis.startingTerrain,'forest');assert.equal(r.state.fireIce.final,'outposts');
+  h=await req('state',undefined,ht);assert.equal(h.playingAs,'yetis');
+  assert.deepEqual(h.state,r.state);
+});

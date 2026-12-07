@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img"><title>帆渡之城</title><desc>建城即获：4 胜利分；同时获得：航运前进 1 级；城钥 ×1。另得航运轨到达格标示的胜利分。本面与飞毯面共用两枚双面实体。</desc>
+    <polygon points="128,12 232,70 232,186 128,244 24,186 24,70" fill="#f7ebd0" stroke="#b88928" stroke-width="9" stroke-linejoin="round"/>
+    <polygon points="128,26 218,77 218,179 128,230 38,179 38,77" fill="none" stroke="#7d5814" stroke-width="3"/>
+    <!--VP Shield-->
+    <circle cx="128" cy="96" r="42" fill="#234734" stroke="#e0b243" stroke-width="5"/>
+    <text x="128" y="112" text-anchor="middle" font-family="Georgia, serif" font-size="46" font-weight="700" fill="#fff4bd">7</text>
+    <text x="128" y="172" text-anchor="middle" font-family="'Songti SC', Georgia, serif" font-size="23" font-weight="700" fill="#382510">帆渡之城</text>
+    <text x="128" y="204" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#855b14">城钥 ×1</text>
+  </svg>

@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#163e32">
+  <title>边境商路 · 神秘大地</title>
+  <link rel="stylesheet" href="../build-leech-v1/style.css">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="../../assets/classic-v1.0.1/catalog.js"></script>
+  <script defer src="../../src/art.js"></script>
+  <script defer src="../build-leech-v1/model.js"></script>
+  <script defer src="./power-bot.js"></script>
+  <script defer src="./favors.js"></script>
+  <script defer src="./towns.js"></script>
+  <script defer src="./classic-river-town.js"></script>
+  <script defer src="./classic-factions.js"></script>
+  <script defer src="./classic-range.js"></script>
+  <script defer src="./classic-final.js"></script>
+  <script defer src="./classic-rounds.js"></script>
+  <script defer src="./classic-bonus.js"></script>
+  <script defer src="./classic-map.js"></script>
+  <script defer src="./classic-setup.js"></script>
+  <script defer src="./classic-draw.js"></script>
+  <script defer src="./classic-cleanup.js"></script>
+  <script defer src="./classic-faction-powers.js"></script>
+  <script defer src="./classic-halfling.js"></script>
+  <script defer src="./fire-ice-factions.js"></script>
+  <script defer src="./fire-ice-map.js"></script>
+  <script defer src="./fire-ice-options.js"></script>
+  <script defer src="./fire-ice-auction.js"></script>
+  <script defer src="./fire-ice-auction-view.js"></script>
+  <script defer src="./merchants-map.js"></script>
+  <script defer src="./merchants-components.js"></script>
+  <script defer src="./merchants-fleet.js"></script>
+  <script defer src="./special-landscapes.js"></script>
+  <script defer src="./fan-factions-base.js"></script>
+  <script defer src="./fan-factions-fi.js"></script>
+  <script defer src="./solo-components.js"></script>
+  <script defer src="./solo-automa.js"></script>
+  <script defer src="./hard-bot.js"></script>
+  <script defer src="./llm-bot.js"></script>
+  <script defer src="./model.js"></script>
+  <script defer src="../../src/hex-board.js"></script>
+  <script defer src="./faction-help.js"></script>
+  <script defer src="./cult-help.js"></script>
+  <script defer src="./term-data.js"></script>
+  <script defer src="./term-help.js"></script>
+  <script defer src="./tabletop-fx.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="restartIcon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 2.7 6.4M3 4v6h6"/></symbol>
+    <symbol id="undoIcon" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12"/></symbol>
+    <symbol id="cpuIcon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+    <symbol id="lanIcon" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="6" rx="1"/><path d="M12 8v4H5v4m7-4h7v4"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/></symbol>
+    <symbol id="mapIcon" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></symbol>
+    <symbol id="sailIcon" viewBox="0 0 24 24"><path d="M12 3v12H4l8-12Zm3 4 4 7h-4V7ZM2 17h20l-4 4H7l-5-4Z"/></symbol>
+    <symbol id="zoomInIcon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+    <symbol id="zoomOutIcon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/></symbol>
+    <symbol id="fitMapIcon" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+    <symbol id="logIcon" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v17H6a2 2 0 0 1 0-4h13M4 5v13m4-11h7m-7 4h5"/></symbol>
+    <symbol id="flagIcon" viewBox="0 0 24 24"><path d="M4 21V4m0 1c5-4 10 4 16 0v12c-6 4-11-4-16 0"/></symbol>
+    <symbol id="closeIcon" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="spadeIcon" viewBox="0 0 24 24"><path d="m13 11 4-5m-2-3 5 4 1-2c1-2-2-5-4-4zM4 12l5-4 7 6-4 5c-2 2-5 2-9 2 0-4-1-7 1-9z"/></symbol>
+    <symbol id="chevLeftIcon" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6M19 6l-6 6 6 6"/></symbol>
+    <symbol id="chevRightIcon" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6M5 6l6 6-6 6"/></symbol>
+    <symbol id="chevUpIcon" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+    <symbol id="chevDownIcon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="saveIcon" viewBox="0 0 24 24"><path d="M5 3h11l5 5v13H3V3h2Zm2 0v6h8V3M7 21v-8h10v8"/></symbol>
+    <symbol id="soundIcon" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4.5 3.5a5 5 0 0 1 0 7m3-9.5a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="musicIcon" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+  </svg>
+  <header class="topbar"><div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><img data-art="green-trading-post" alt=""></span>
+      <div><h1>神秘大地</h1><span class="latin-title" lang="en">Terra Mystica</span></div>
+    </div>
+    <div class="session-tools">
+      <div class="mode-switch" role="group" aria-label="对局模式">
+        <button type="button" id="modeLocal" aria-pressed="true"><svg class="icon"><use href="#cpuIcon"/></svg>人机</button>
+        <button type="button" id="modeLan" aria-pressed="false"><svg class="icon"><use href="#lanIcon"/></svg>局域网</button>
+      </div>
+      <button type="button" id="botSpeedBtn" class="icon-button fx-audio-btn bot-speed-btn" aria-pressed="false" title="切换电脑行动速度" aria-label="切换电脑行动速度"><svg class="icon"><use href="#cpuIcon"/></svg><span class="fx-btn-label" id="botSpeedLabel">电脑:正常</span></button>
+      <button type="button" id="botStepBtn" class="icon-button fx-audio-btn bot-step-btn" hidden title="电脑暂停中：点击单步执行下一步电脑行动" aria-label="单步执行电脑行动"><span class="bot-step-glyph" aria-hidden="true">▸</span><span class="fx-btn-label">单步</span></button>
+      <button type="button" id="sfxToggleBtn" class="icon-button fx-audio-btn" aria-pressed="true" title="开关音效" aria-label="开关音效"><svg class="icon"><use href="#soundIcon"/></svg><span class="fx-btn-label">音效</span></button>
+      <button type="button" id="bgmToggleBtn" class="icon-button fx-audio-btn" aria-pressed="true" title="开关桌游音乐" aria-label="开关桌游音乐"><svg class="icon"><use href="#musicIcon"/></svg><span class="fx-btn-label">音乐</span></button>
+      <button type="button" id="undo" class="icon-button" title="撤回上次人工行动" aria-label="撤回上次人工行动"><svg class="icon"><use href="#undoIcon"/></svg></button>
+      <button type="button" id="restart" class="icon-button" title="重新开始人机练习" aria-label="重新开始人机练习"><svg class="icon"><use href="#restartIcon"/></svg></button>
+    </div>
+  </div></header>
+  <main class="desk">
+    <div class="desk-heading">
+      <div class="desk-title"><h2>边境商路</h2><span class="scenario-tag" id="scenarioTag">两轮练习</span><button type="button" id="newClassic" class="secondary new-classic"><svg class="icon" aria-hidden="true"><use href="#flagIcon"/></svg>新经典局</button>
+        <button type="button" id="newFireIce" class="secondary new-classic" hidden><svg class="icon" aria-hidden="true"><use href="#mapIcon"/></svg>火与冰</button>
+        <button type="button" id="newMerchants" class="secondary new-classic" hidden><svg class="icon" aria-hidden="true"><use href="#sailIcon"/></svg>海洋商人</button>
+        <button type="button" id="newSolo" class="secondary new-classic" hidden><svg class="icon" aria-hidden="true"><use href="#cpuIcon"/></svg>单人盒</button>
+        <button type="button" id="saveMgrBtn" class="secondary new-classic" hidden><svg class="icon" aria-hidden="true"><use href="#saveIcon"/></svg>存档管理</button>
+        <button type="button" id="llmConfigBtn" class="secondary new-classic" hidden><svg class="icon" aria-hidden="true"><use href="#cpuIcon"/></svg>大模型 AI</button></div>
+      <div class="round-track" id="roundTrack" aria-label="轮次"></div>
+    </div>
+    <div class="desk-grid">
+      <aside class="round-panel" id="roundPanel" aria-label="回合奖励">
+        <div class="round-panel-bar">
+          <button type="button" id="toggleRoundPanel" class="secondary panel-fold-btn" aria-expanded="true" aria-controls="roundPanelBody" title="向左收回回合奖励"><svg class="icon fold-icon" aria-hidden="true"><use href="#chevLeftIcon"/></svg><span class="fold-label">收回</span></button>
+          <span class="round-collapsed-label" id="roundCollapsedLabel" hidden>回合奖励</span>
+        </div>
+        <div id="roundPanelBody" class="round-panel-body">
+          <details id="roundSheet"><summary>回合奖励</summary><ol id="roundSheetList"></ol></details>
+          <p class="fi-table-info" id="fireIceSummary" hidden></p>
+        </div>
+      </aside>
+      <section class="map-section" aria-labelledby="mapTitle">
+        <div class="section-head map-head">
+          <h3 id="mapTitle"><svg class="icon"><use href="#mapIcon"/></svg>战局地图</h3>
+          <span class="score-note" id="roundScore"></span>
+          <div class="map-legend"><span><i class="legend-icon legal-icon"></i>可行动</span><span><i class="legend-icon selected-icon"></i>已选中</span><span id="townLegend" hidden><i class="town-emblem"></i>城镇</span></div>
+        </div>
+        <div class="table-overview" id="tableOverview">
+          <div class="terrain-wheel" id="terrainWheel" role="group" aria-label="七色地形轮盘"></div>
+          <div class="overview-tools">
+            <button type="button" id="toggleSheets" class="secondary sheet-toggle">收回两侧面板</button>
+          </div>
+        </div>
+        <div class="map-field">
+          <i class="corner nw"></i><i class="corner ne"></i><i class="corner sw"></i><i class="corner se"></i>
+          <div id="mapWindow"><svg id="board" role="group" aria-label="边境商路六角地图"></svg></div>
+        </div>
+        <div id="mapZoom" role="group" aria-label="地图缩放" hidden>
+          <button id="zoomOut" type="button" class="icon-button" aria-label="缩小地图" title="缩小地图"><svg class="icon"><use href="#zoomOutIcon"/></svg></button>
+          <output id="zoomLevel" aria-label="地图比例">100%</output>
+          <button id="zoomIn" type="button" class="icon-button" aria-label="放大地图" title="放大地图"><svg class="icon"><use href="#zoomInIcon"/></svg></button>
+          <button id="mapFit" type="button" class="icon-button" aria-label="回到全图" title="回到全图"><svg class="icon"><use href="#fitMapIcon"/></svg></button>
+        </div>
+        <div class="map-foot"><span id="saveStatus" role="status"></span><span id="hexHoverInfo" class="hex-hover-info"></span><span id="moves"></span></div>
+        <section id="finalLedger" hidden aria-labelledby="finalTitle"><h3 id="finalTitle">终局计分</h3><div id="finalRows"></div></section>
+      </section>
+      <aside class="rail">
+        <section id="cultSection" class="cult-section" aria-labelledby="cultTitle" hidden>
+          <div class="section-head cult-head">
+            <h3 id="cultTitle"><img data-art="gray-priest" alt="">信仰轨</h3>
+            <div class="section-head-tools">
+              <span class="econ-caption" id="cultHeadSummary">点神殿席派祭司</span>
+              <button type="button" id="toggleCultPanel" class="secondary panel-fold-btn" aria-expanded="true" aria-controls="cultPanelBody" title="向右收回信仰轨"><span class="fold-label">收回</span><svg class="icon fold-icon" aria-hidden="true"><use href="#chevRightIcon"/></svg></button>
+            </div>
+          </div>
+          <span class="rail-collapsed-label" id="cultCollapsedLabel" hidden>信仰轨</span>
+          <div id="cultPanelBody" class="cult-panel-body">
+            <div id="cultBoard" aria-label="四教常驻席与宗教进度"></div>
+            <div id="cultFoot" class="cult-foot" hidden>
+              <p id="cultQuote" aria-live="polite"></p>
+              <div id="cultConfirm" hidden>
+                <label class="after-choice"><input id="cultAfter" type="checkbox"> 行动后兑换</label>
+                <button id="cultCancel" class="secondary" type="button">取消</button>
+                <button id="cultApply" class="primary" type="button">确认派遣</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="order-section" id="orderSection" aria-labelledby="orderTitle">
+          <div class="section-head order-head">
+            <h3 id="orderTitle"><svg class="icon"><use href="#flagIcon"/></svg>顺位</h3>
+            <div class="section-head-tools">
+              <span class="econ-caption" id="orderModeTag">座次顺位</span>
+              <button type="button" id="toggleProjBtn" class="secondary panel-fold-btn proj-toggle-btn" aria-expanded="false" aria-controls="scoreProjBox" title="展开终局分预测排行与分项明细"><span class="fold-label">估分明细</span><svg class="icon fold-icon" aria-hidden="true"><use href="#chevDownIcon"/></svg></button>
+              <button type="button" id="toggleOrderPanel" class="secondary panel-fold-btn" aria-expanded="true" aria-controls="orderPanelBody" title="向右收回顺位"><span class="fold-label">收回</span><svg class="icon fold-icon" aria-hidden="true"><use href="#chevRightIcon"/></svg></button>
+            </div>
+          </div>
+          <span class="rail-collapsed-label" id="orderCollapsedLabel" hidden>顺位</span>
+          <div id="orderPanelBody" class="order-panel-body">
+            <div class="turn-order-bar" id="turnOrderBar" role="group" aria-label="本轮顺位"></div>
+            <div id="scoreProjBox" class="score-proj-box" role="region" aria-label="终局分预测排行" hidden></div>
+          </div>
+        </section>
+        <section class="action-panel" id="actionPanel" aria-labelledby="actionTitle">
+          <div class="action-head">
+            <div class="action-head-main"><span class="turn-mark"></span><span id="phaseLabel"></span></div>
+            <button type="button" id="toggleActionPanel" class="secondary panel-fold-btn" aria-expanded="true" aria-controls="actionPanelBody" title="向右收回选择行动"><span class="fold-label">收回</span><svg class="icon fold-icon" aria-hidden="true"><use href="#chevRightIcon"/></svg></button>
+          </div>
+          <span class="rail-collapsed-label" id="actionCollapsedLabel" hidden>选择行动</span>
+          <div id="actionPanelBody" class="action-panel-body">
+            <h3 id="actionTitle" aria-live="polite">选择行动地块</h3>
+            <div id="botDigestBox" class="bot-digest-box" role="region" aria-label="对手最新动态" hidden>
+              <div class="bot-digest-head">
+                <span class="bot-digest-title" id="botDigestTitle">对手刚完成</span>
+                <button type="button" id="toggleBotDigest" class="secondary panel-fold-btn advice-fold-btn" aria-expanded="true" aria-controls="botDigestList" title="收起对手动态"><span class="fold-label">收起</span><svg class="icon fold-icon" aria-hidden="true"><use href="#chevUpIcon"/></svg></button>
+              </div>
+              <ul id="botDigestList" class="bot-digest-list"></ul>
+            </div>
+            <div id="nextStepBox" class="next-step-box" role="region" aria-label="下一步行动提示" hidden>
+              <div class="next-step-head">
+                <span class="next-step-title" id="nextStepTitle">行动建议</span>
+                <button type="button" id="toggleAdviceBox" class="secondary panel-fold-btn advice-fold-btn" aria-expanded="true" aria-controls="nextStepBody" title="收起行动建议"><span class="fold-label">收起</span><svg class="icon fold-icon" aria-hidden="true"><use href="#chevUpIcon"/></svg></button>
+              </div>
+              <div id="nextStepBody" class="next-step-body">
+                <p id="nextStepGuide" class="next-step-guide"></p>
+                <div id="nextStepSuggestRow" class="next-step-suggest" hidden>
+                  <span id="nextStepSuggestText"></span>
+                  <button type="button" id="nextStepLocate" class="secondary hint-locate-btn">定位此步</button>
+                </div>
+              </div>
+            </div>
+          <label id="riverTownField" class="choice-field" hidden>美人鱼 · 宣告河镇<select id="riverTownPick"></select></label>
+          <div id="factionCultField" class="faction-choice" hidden>
+            <label id="factionCultLabel" for="factionCultTrack">派系能力</label>
+            <select id="factionCultTrack"></select>
+            <button id="factionCultApply" type="button" class="secondary">确认推进</button>
+          </div>
+          <div id="darkConvertField" class="faction-choice" hidden>
+            <label for="darkConvertCount">黑暗族 · 转换祭司</label><select id="darkConvertCount"></select>
+            <button type="button" id="darkConvertApply" class="secondary">确认转换</button>
+          </div>
+          <label id="choiceField" class="choice-field" hidden>行动<select id="choice"></select></label>
+          <div id="fireIceActionField" class="faction-choice" hidden>
+            <label for="fireIceAction">火与冰 · 派系选择</label><select id="fireIceAction" aria-describedby="fireIceQuote"></select>
+            <button type="button" class="secondary" id="fireIceApply">确认选择</button><small id="fireIceQuote"></small>
+          </div>
+          <div id="landscapeActionField" class="faction-choice" hidden>
+            <label for="landscapeAction">特殊地形 · 结算选择</label><select id="landscapeAction" aria-describedby="landscapeQuote"></select>
+            <button type="button" class="secondary" id="landscapeApply">确认选择</button><small id="landscapeQuote"></small>
+          </div>
+          <div id="seaActionField" class="faction-choice" hidden>
+            <label for="seaAction">海洋商人 · 行动</label><select id="seaAction" aria-describedby="seaQuote"></select>
+            <button type="button" class="secondary" id="seaApply">确认行动</button><small id="seaQuote"></small>
+          </div>
+          <div id="townField" hidden>
+            <label class="choice-field" for="townChoice">城镇板块 <span id="townCount"></span></label>
+            <select id="townChoice" aria-describedby="actionDetail"></select>
+            <label id="summitField" class="choice-field" hidden><span id="townRewardLabel">登顶宗教</span><select id="townSummit"></select></label>
+            <div id="townPreview"></div>
+          </div>
+          <div id="favorField" hidden>
+            <label class="choice-field" for="favorChoice">恩惠板块 <span id="favorCount"></span></label>
+            <select id="favorChoice" aria-describedby="actionDetail"></select>
+            <div id="favorPreview"></div>
+          </div>
+          <div id="riverPlanner" hidden>
+            <label class="plan-field" id="riverPrimaryField"><span id="riverPrimaryLabel">首格</span><select id="riverPrimary"></select></label>
+            <label class="plan-field" id="riverTerrainField"><span>改造为</span><select id="riverTerrain"></select></label>
+            <label class="after-choice plan-build" id="riverBuildField"><input type="checkbox" id="riverBuild"> 同时建造住宅</label>
+            <label class="plan-field plan-variant" id="riverVariantField" hidden><span>结算方式</span><select id="riverVariant"></select></label>
+            <label class="plan-field" id="riverSecondaryField"><span id="riverSecondaryLabel">余铲</span><select id="riverSecondary"></select></label>
+            <label class="plan-field" id="riverSecondTerrainField"><span>余铲地形</span><select id="riverSecondTerrain"></select></label>
+          </div>
+          <p id="actionDetail"></p>
+          <details id="favorSupply" hidden><summary>可领取的恩惠</summary><ul id="favorStock"></ul></details>
+          <p id="offerQueue" hidden></p>
+          <div id="bonusField" hidden>
+            <label class="choice-field"><span id="bonusLabel">起始奖励卷</span><select id="bonusPick"></select></label>
+            <div id="bonusPreview" hidden></div>
+          </div>
+          <label id="afterField" class="after-choice" title="本次主要行动及邻居吸魔结算后，留在本席进行附加兑换。" hidden>
+            <input type="checkbox" id="afterChoice"> 行动后兑换
+          </label>
+          <div class="action-buttons">
+            <button id="perform" type="button" class="primary" disabled>确认行动</button>
+            <button id="takeCampCoin" type="button" class="secondary" hidden>流动市集 · 拿 1 钱币</button>
+            <button id="decline" type="button" class="secondary" hidden>放弃魔力</button>
+            <button id="forfeitSpades" type="button" class="secondary" hidden>放弃剩余奖励铲</button>
+            <button id="finishWorks" type="button" class="secondary" hidden>结束要塞改造</button>
+            <button id="pass" type="button" class="secondary">让过</button>
+            <button id="riverCancel" type="button" class="secondary" hidden>取消计划</button>
+          </div>
+          <div id="shippingField" class="upgrade-field" hidden>
+            <button id="shippingApply" type="button" class="secondary" aria-describedby="shippingQuote">升级航运</button>
+            <small id="shippingQuote"></small>
+          </div>
+          <div id="digRateField" class="upgrade-field" hidden>
+            <button id="digRateApply" type="button" class="secondary" aria-describedby="digRateQuote">升级铲率</button>
+            <small id="digRateQuote"></small>
+          </div>
+          <div id="doubleField" class="upgrade-field" hidden>
+            <button id="doubleApply" type="button" class="secondary">发动双行动</button>
+            <small id="doubleQuote"></small>
+          </div>
+          </div>
+        </section>
+      </aside>
+      <section class="economy-section" id="economySection" aria-labelledby="powerTitle">
+        <div class="section-head economy-head">
+          <h3 id="powerTitle"><img data-art="power" alt="">公共行动</h3>
+          <div class="section-head-tools">
+            <span class="econ-caption" id="economySummary">占用行动 · 每格每轮一次</span>
+            <button type="button" id="toggleEconomyPanel" class="secondary panel-fold-btn" aria-expanded="true" aria-controls="economyPanelBody" title="收起公共行动"><span class="fold-label">收起</span><svg class="icon fold-icon" aria-hidden="true"><use href="#chevUpIcon"/></svg></button>
+          </div>
+        </div>
+        <div id="economyPanelBody" class="economy-panel-body">
+          <div id="publicPowers" class="power-track" role="group" aria-label="公共魔力行动格"></div>
+          <label id="waiveField" class="after-choice waive-choice" hidden><input id="waiveReward" type="checkbox"> 只占公共行动格，不领取资源</label>
+          <div class="special-tools-row">
+            <div id="engineerBridgeField" class="engineer-tool" hidden><span>工程师专属</span><button type="button" id="engineerBridge" class="secondary"><img data-art="gray-bridge" alt=""> 工人架桥</button><small>2 工人 · 不占公共格</small></div>
+            <div id="favorActionField" class="engineer-tool" hidden>
+              <label for="favorActionTrack">恩惠行动</label><select id="favorActionTrack" aria-describedby="favorActionDetail"></select>
+              <button type="button" id="favorActionApply" class="secondary">前进一格</button><small id="favorActionDetail"></small>
+            </div>
+            <div id="bonusSpadeField" class="engineer-tool" hidden><span>奖励卷</span><button type="button" id="bonusSpade" class="secondary">使用一铲</button></div>
+            <div id="giantField" class="engineer-tool" hidden><span>巨人 · 要塞行动</span><button type="button" id="giantSpades" class="secondary">使用双铲</button></div>
+            <div id="bonusCultField" class="engineer-tool" hidden>
+              <label for="bonusCultTrack">奖励卷</label><select id="bonusCultTrack" aria-label="奖励卷推进宗教"></select>
+              <button type="button" id="bonusCultApply" class="secondary">前进一格</button>
+            </div>
+          </div>
+          <div class="exchange-bar">
+            <div class="exchange-head">
+              <label for="convertChoice">资源兑换</label><span>不占行动</span>
+            </div>
+            <div class="exchange-controls">
+              <select id="convertChoice" aria-describedby="convertDetail"></select>
+              <button id="convertApply" type="button" class="secondary">兑换</button>
+            </div>
+            <p id="convertDetail" aria-live="polite"></p>
+            <div class="burn-line">
+              <button id="burnPower" type="button" class="secondary">燃烧筹码</button>
+              <span id="burnNote">从第二碗永久弃 1 枚，另移 1 枚至第三碗。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="tile-market" id="tileMarket" aria-labelledby="marketTitle">
+        <div class="section-head market-head">
+          <h3 id="marketTitle"><svg class="icon"><use href="#logIcon"/></svg>挑板子</h3>
+          <div class="section-head-tools">
+            <span class="econ-caption" id="marketSummary">公共奖励卷 · 恩惠板块 · 城镇板块（悬停查效果，领板阶段可直接点选）</span>
+            <button type="button" id="toggleMarketPanel" class="secondary panel-fold-btn" aria-expanded="true" aria-controls="marketPanelBody" title="收起挑板子"><span class="fold-label">收起</span><svg class="icon fold-icon" aria-hidden="true"><use href="#chevUpIcon"/></svg></button>
+          </div>
+        </div>
+        <div class="market-grid" id="marketPanelBody">
+          <details id="bonusSheet" hidden><summary>奖励卷供应 <span id="bonusTotal"></span></summary><ul id="bonusSheetList"></ul></details>
+          <details id="favorMarket" hidden><summary>恩惠板块 <span id="favorMarketTotal"></span></summary><ul id="favorMarketList"></ul></details>
+          <details id="townSupply" hidden><summary>城镇板块 <span id="townTotal"></span></summary><ul id="townStock"></ul></details>
+        </div>
+      </section>
+      <section class="factions-section" aria-labelledby="factionsTitle">
+        <div class="section-head"><h3 id="factionsTitle"><svg class="icon"><use href="#flagIcon"/></svg>玩家面板</h3>
+          <div class="factions-tools">
+            <label id="difficultyField">难度 <select id="difficulty"><option value="easy">简单</option><option value="standard" selected>标准</option><option value="hard">困难</option></select></label>
+            <button id="localSetup" type="button" class="secondary table-setup" title="配置人机席位并新开练习">配置席位</button>
+          </div>
+        </div>
+        <div id="players"></div>
+      </section>
+      <section class="log-section" aria-labelledby="logTitle">
+        <div class="section-head"><h3 id="logTitle"><svg class="icon"><use href="#logIcon"/></svg>行动日志</h3></div>
+        <ol id="logList" role="log" aria-live="off"></ol>
+      </section>
+    </div>
+  </main>
+  <dialog id="soloDialog" aria-labelledby="soloTitle">
+    <div class="room-heading"><h2 id="soloTitle">单人盒</h2><button id="closeSolo" type="button" class="icon-button" title="关闭" aria-label="关闭"><svg class="icon"><use href="#closeIcon"/></svg></button></div>
+    <form id="soloForm">
+      <div class="solo-pair">
+        <label class="choice-field">单人规则<select id="soloMode"></select></label>
+        <label class="choice-field">地图<select id="soloMap"></select></label>
+      </div>
+      <div class="solo-pair">
+        <label id="soloPeopleField" class="choice-field">本机真人席<select id="soloPeople"><option value="1">1 名真人</option><option value="2">2 名真人</option></select></label>
+        <label id="soloFirstField" class="choice-field" hidden>首位真人<select id="soloFirstSeat"></select></label>
+        <label class="choice-field">Automa 派系<select id="soloOpponent" aria-describedby="soloPairingNote"></select></label>
+      </div>
+      <div class="solo-pair">
+        <label class="choice-field"><span id="soloHumanLabel">真人派系</span><select id="soloHuman"></select></label>
+        <label id="soloSecondField" class="choice-field"><span id="soloSecondLabel">第二位真人</span><select id="soloSecond"></select></label>
+      </div>
+      <div class="solo-pair">
+        <label id="soloHumanTerrainField" class="choice-field">真人起始地形<select id="soloHumanTerrain"></select></label>
+        <label id="soloSecondTerrainField" class="choice-field">第二位起始地形<select id="soloSecondTerrain"></select></label>
+        <label id="soloTerrainField" class="choice-field">Automa 家园<select id="soloTerrain"></select></label>
+      </div>
+      <p id="soloAbility" class="deal-edition"></p>
+      <p id="soloPairingNote" class="deal-edition" hidden></p>
+      <div class="solo-pair">
+        <label class="choice-field">Automa 难度<select id="soloLevel"></select></label>
+        <label id="soloFinalField" class="choice-field">额外终局计分<select id="soloFinal"></select></label>
+      </div>
+      <div class="solo-seed-row"><label class="choice-field" for="soloSeed">局号<input id="soloSeed" type="text" inputmode="numeric" maxlength="10" required pattern="[0-9]{1,10}"></label>
+        <button id="soloReroll" type="button" class="icon-button" title="换一组牌" aria-label="换一组牌"><svg class="icon"><use href="#restartIcon"/></svg></button></div>
+      <p id="soloWarning" class="seed-warning" aria-live="polite" hidden></p>
+      <details id="soloPreview"><summary>本局轮牌</summary><ol id="soloRoundList"></ol></details>
+      <button type="submit" id="startSolo" class="primary room-button">开始单人局</button>
+    </form>
+  </dialog>
+  <dialog id="localDialog" aria-labelledby="localTitle">
+    <div class="room-heading"><h2 id="localTitle">人机对局席位</h2><button id="closeLocal" type="button" class="icon-button" title="关闭" aria-label="关闭"><svg class="icon"><use href="#closeIcon"/></svg></button></div>
+    <div class="local-counts">
+      <label class="choice-field">真人数（1–5）<select id="localPeople" aria-label="本机真人数（1–5）"></select></label>
+      <label class="choice-field">电脑数<select id="localComputerCount" aria-label="电脑数"></select></label>
+    </div>
+    <label class="choice-field">首位真人派系<select id="localHuman"></select></label>
+    <p class="roster-label">其余席位</p><div id="localBots"></div>
+    <label class="choice-field">第一席<select id="localFirst"></select></label>
+    <p id="localSeatCount" role="status"></p>
+    <label class="choice-field">局面<select id="localScenario"><option value="frontier-two-rounds">两轮练习</option><option value="frontier-six-rounds">六轮练习（固定局面）</option><option value="classic-base-five">基础地图 · 自由开局（固定牌组）</option><option value="classic-base-draw">基础地图 · 随机牌组</option><option value="fire-ice">火与冰 · 扩展六轮</option><option value="merchants">海洋商人 · 扩展六轮</option><option value="fire-ice-merchants">火与冰＋海洋商人 · 扩展六轮</option></select></label>
+    <fieldset class="fi-settings" id="localFireIce" hidden><legend>火与冰</legend></fieldset>
+    <section id="localDraw" class="draw-preview" aria-label="人机牌组预览" hidden></section>
+    <button type="button" id="startLocal" class="primary room-button">开始新练习</button>
+    <section id="localAuctionPane" hidden><div id="localAuctionTable"></div><button id="localAuctionCancel" type="button" class="secondary room-button">取消此场竞拍</button></section>
+  </dialog>
+  <dialog id="lanDialog" aria-labelledby="roomTitle">
+    <div class="room-heading"><h2 id="roomTitle"><svg class="icon"><use href="#lanIcon"/></svg>局域网房间</h2>
+      <button id="closeRoom" type="button" title="关闭" aria-label="关闭" class="icon-button"><svg class="icon"><use href="#closeIcon"/></svg></button>
+    </div>
+    <p id="lanStatus" role="status"></p>
+    <p id="roomSaveStatus" class="deal-edition" hidden></p>
+    <div id="fileHelp" hidden>房主在游戏目录双击 <strong>启动局域网房间.cmd</strong> 开默认桌，或双击 <strong>管理局域网存档.cmd</strong> 选桌、备份或另开分局。来宾在同一局域网打开访客地址。</div>
+    <button id="recoverRoom" type="button" class="primary room-button" hidden>恢复席位</button>
+    <div id="lobby" hidden>
+      <button type="button" id="hostRoom" class="primary room-button">领取房主席位</button>
+      <form id="joinForm"><label for="joinSeat">加入席位</label><select id="joinSeat"></select>
+      <label for="joinCode">房间配对码</label><div class="join-line">
+        <input id="joinCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" required>
+        <button type="submit" id="joinRoom" class="secondary room-button">加入房间</button>
+      </div></form>
+      <form id="resumeForm" hidden>
+        <label for="resumeSeat">原房间席位</label><select id="resumeSeat"></select>
+        <label for="resumeCode">本席一次性恢复码</label>
+        <div class="join-line"><input id="resumeCode" type="text" minlength="12" maxlength="12" pattern="[0-9A-Fa-f]{12}" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+          <button id="resumeRoom" type="submit" class="primary room-button">领回席位</button>
+        </div>
+      </form>
+    </div>
+    <div id="roomDetails" hidden>
+      <dl><div id="roomUrlField"><dt>访客地址</dt><dd id="roomUrls"></dd></div><div id="roomCodeField"><dt>房间配对码</dt><dd id="roomCode"></dd></div></dl>
+      <section id="resumeTickets" hidden><h3 class="roster-label">待领回席位</h3><dl id="resumeCodes"></dl></section>
+    </div>
+    <div id="roomRoster" hidden>
+      <p class="roster-label">席位安排</p>
+      <div id="seatsConfig"></div>
+      <label id="roomScenarioField" class="choice-field" hidden>局面<select id="roomScenario"><option value="frontier-two-rounds">两轮练习</option><option value="frontier-six-rounds">六轮练习（固定局面）</option><option value="classic-base-five">基础地图 · 自由开局（固定牌组）</option><option value="classic-base-draw">基础地图 · 随机牌组</option><option value="fire-ice">火与冰 · 扩展六轮</option><option value="merchants">海洋商人 · 扩展六轮</option><option value="fire-ice-merchants">火与冰＋海洋商人 · 扩展六轮</option></select></label>
+      <fieldset class="fi-settings" id="roomFireIce" hidden><legend>火与冰</legend></fieldset>
+      <section id="roomDraw" class="draw-preview" aria-label="房间牌组预览" hidden></section>
+      <label id="roomFirstField" class="choice-field" hidden>第一席<select id="roomFirst"></select></label>
+      <label id="roomDraftField" class="after-choice" hidden><input id="roomDraft" type="checkbox"> 开局按席位轮选派系</label>
+      <div id="computerPrefs" hidden><p class="roster-label">电脑候选派系</p><div id="computerPrefsList"></div></div>
+      <button id="startRoom" type="button" class="primary room-button" hidden>开始联机对局</button>
+      <button id="roomSoloPlus" type="button" class="secondary room-button" aria-describedby="roomSoloNote" hidden>单人盒：两名真人＋简朴族</button>
+      <p id="roomSoloNote" class="deal-edition" hidden></p>
+      <button id="leaveRoom" type="button" class="secondary room-button" hidden>退出席位</button>
+    </div>
+    <section id="draftLobby" aria-labelledby="draftTitle" hidden>
+      <h3 id="draftTitle">轮选派系</h3><p id="draftStatus" role="status"></p>
+      <ol id="draftOrder"></ol>
+      <details><summary>本局牌组</summary><p id="draftDeck"></p></details>
+      <form id="pickForm"><label class="choice-field" for="pickFaction">可选派系</label>
+        <select id="pickFaction"></select><label id="pickTerrainField" class="choice-field" hidden>起始地形<select id="pickTerrain"></select></label>
+        <label id="pickFavorField" class="choice-field" hidden>冰女 · 起始恩惠<select id="pickFavor"></select><small id="pickFavorNote"></small></label>
+        <button id="pickApply" type="submit" class="primary room-button">确认派系</button>
+      </form>
+      <button type="button" id="cancelDraft" class="secondary room-button" hidden>取消轮选</button>
+      <div id="roomAuctionPane" hidden></div>
+    </section>
+    <button id="retryRoom" type="button" class="secondary room-button" hidden>重新连接</button>
+  </dialog>
+  <dialog id="llmDialog" aria-labelledby="llmTitle">
+    <form id="llmForm" method="dialog">
+      <div class="room-heading"><h2 id="llmTitle"><svg class="icon" aria-hidden="true"><use href="#cpuIcon"/></svg>大模型 AI 接入</h2>
+        <button id="closeLlm" type="button" class="icon-button" title="关闭" aria-label="关闭"><svg class="icon"><use href="#closeIcon"/></svg></button>
+      </div>
+      <p class="deal-edition">开启后，本机「人机」对局中的「困难」档电脑席位将优先请求兼容 OpenAI Chat Completions 的接口决策；超时、断网或返回非法指令时自动回退内置困难 AI。密钥仅保存在当前浏览器本地，不写入对局存档。</p>
+      <label class="after-choice"><input type="checkbox" id="llmEnabled"> 启用大模型接管「困难」电脑席位</label>
+      <label class="choice-field" for="llmEndpoint">接口地址（Chat Completions）<input id="llmEndpoint" type="url" autocomplete="off" spellcheck="false" placeholder="https://api.openai.com/v1/chat/completions"></label>
+      <label class="choice-field" for="llmApiKey">API 密钥（本地模型可留空）<input id="llmApiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-..."></label>
+      <div class="local-counts">
+        <label class="choice-field" for="llmModel">模型名称<input id="llmModel" type="text" autocomplete="off" spellcheck="false" placeholder="gpt-4o-mini"></label>
+        <label class="choice-field" for="llmTimeout">超时（毫秒）<input id="llmTimeout" type="number" min="1000" max="60000" step="500" value="12000"></label>
+      </div>
+      <p id="llmStatus" class="deal-edition" role="status" aria-live="polite"></p>
+      <div class="llm-actions">
+        <button type="button" id="llmTestBtn" class="secondary room-button">测试连接</button>
+        <button type="submit" id="llmSaveBtn" class="primary room-button">保存配置</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="saveDialog" aria-labelledby="saveDialogTitle">
+    <div class="room-heading">
+      <h2 id="saveDialogTitle"><svg class="icon" aria-hidden="true"><use href="#saveIcon"/></svg>单机存档管理</h2>
+      <button id="closeSaveDialog" type="button" class="icon-button" title="关闭" aria-label="关闭"><svg class="icon"><use href="#closeIcon"/></svg></button>
+    </div>
+    <p id="saveCurrentInfo" class="save-current-info"></p>
+    <form id="saveCreateForm" class="save-create-row">
+      <input id="saveSlotName" type="text" maxlength="48" autocomplete="off" placeholder="输入存档备注名（如：周六女巫残局）" aria-label="存档备注名">
+      <button type="submit" id="saveCreateBtn" class="primary room-button">保存新档</button>
+    </form>
+    <p id="saveDialogStatus" class="save-dialog-status" role="status" aria-live="polite"></p>
+    <div class="save-slots-wrap">
+      <p class="roster-label">本机存档槽位 <span id="saveSlotCount"></span></p>
+      <ul id="saveSlotList" class="save-slot-list"></ul>
+    </div>
+    <fieldset class="fi-settings save-io-box">
+      <legend>跨浏览器 ／ 发给朋友续局（文件或存档码）</legend>
+      <div class="save-io-buttons">
+        <button type="button" id="exportCurrentFileBtn" class="secondary">导出当前为文件 (.json)</button>
+        <button type="button" id="copyCurrentCodeBtn" class="secondary">复制当前存档码</button>
+        <button type="button" id="importSaveFileBtn" class="secondary">从文件导入载入…</button>
+        <input type="file" id="importSaveFileInput" accept=".json,application/json" hidden>
+      </div>
+      <label class="choice-field" for="saveCodeInput">粘贴存档码或 JSON 内容
+        <textarea id="saveCodeInput" rows="2" spellcheck="false" placeholder="在此粘贴 TMSAVE1:... 存档码或导出的 JSON 内容"></textarea>
+      </label>
+      <div class="save-io-buttons">
+        <button type="button" id="loadCodeBtn" class="primary">载入粘贴存档</button>
+        <button type="button" id="saveCodeToSlotBtn" class="secondary">存入本机槽位</button>
+      </div>
+    </fieldset>
+  </dialog>
+<aside id="termTooltip" role="tooltip" hidden><small></small><strong></strong><p></p></aside>
+</body>
+</html>

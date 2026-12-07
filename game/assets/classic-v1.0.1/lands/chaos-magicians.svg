@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="110.8513" viewBox="0 0 128 110.8513" role="img"><title>混沌法师</title>
+    <defs>
+      <clipPath id="land-chaos-magicians-clip"><path d="M32 0H96L128 55.4256 96 110.8513H32L0 55.4256Z"/></clipPath>
+      <radialGradient id="land-chaos-magicians-bg" cx="42%" cy="36%" r="68%">
+        <stop offset="0%" stop-color="#cc624d"/><stop offset="100%" stop-color="#853124"/>
+      </radialGradient>
+    </defs>
+    <g clip-path="url(#land-chaos-magicians-clip)">
+      <rect x="0" y="0" width="128" height="110.8513" fill="url(#land-chaos-magicians-bg)"/>
+      
+        <path d="M-8 74 Q36 56 76 66 T136 58 V120 H-8 Z" fill="#692318" opacity="0.55"/>
+        <path d="M22 68 L34 42 H58 L70 68 Z" fill="#a84332" stroke="#4f180f" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M68 76 L80 48 H100 L110 76 Z" fill="#913526" stroke="#4f180f" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M34 42 H58 M80 48 H100" stroke="#f7a88f" stroke-width="2" stroke-linecap="round"/>
+        <path d="M26 84 L48 76 L62 88 L86 80" fill="none" stroke="#47150d" stroke-width="1.6" stroke-linecap="round"/>
+      
+    <g transform="translate(64 55)">
+      <circle r="24" fill="#231911" fill-opacity="0.45" stroke="#fae29c" stroke-width="2"/>
+      <polygon points="0,-18 16,-6 10,15 -10,15 -16,-6" fill="#e3b144" stroke="#3b2608" stroke-width="1.8"/>
+      <circle r="6" fill="#fff7cc"/>
+    </g>
+      <path d="M32 0H96L128 55.4256 96 110.8513H32L0 55.4256Z" fill="none" stroke="#241911" stroke-opacity="0.45" stroke-width="3"/>
+      <path d="M2 55.4 L33 2 H95" fill="none" stroke="#fff6dc" stroke-opacity="0.42" stroke-width="1.8"/>
+    </g>
+  </svg>

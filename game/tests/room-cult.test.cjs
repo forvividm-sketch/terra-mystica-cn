@@ -1,0 +1,60 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const model=require('../slices/frontier-v2/model.js');
+const {startRoom}=require('../lan/host.cjs');
+
+test('two humans contest one cult-order seat in a mixed room and recover the held turn',async t=>{
+  const room=await startRoom({bind:'127.0.0.1',port:0,gameRoot:path.resolve(__dirname,'..'),model});
+  t.after(()=>room.close());
+  const origin=new URL(room.localUrl).origin;
+  function client(){
+    let token,cookie;
+    return {forgetToken(){token=null;},async send(route,body,status=200) {
+      const headers={'content-type':'application/json',origin};
+      if(token) headers.authorization='Bearer '+token;
+      if(cookie) headers.cookie=cookie;
+      const r=await fetch(new URL('api/'+route,room.localUrl),{headers,method:body?'POST':'GET',body:body&&JSON.stringify(body)});
+      assert.equal(r.status,status,route);
+      const authCookie=r.headers.get('set-cookie');if(authCookie) cookie=authCookie.split(';',1)[0];
+      const data=await r.json();if(data.token) token=data.token;
+      return data;
+    }};
+  }
+  const host=client(), guest=client();
+  const h=await host.send('host',{}), g=await guest.send('join',{code:h.code,seat:'engineers'});
+  let f=await host.send('start',{revision:g.revision});
+  assert.deepEqual(f.state.order,['witches','engineers','desert']);
+  assert.equal(f.seats.find(s=>s.id==='desert').mode,'ai.standard');
+  const act=async(client,cmd)=>{f=await client.send('action',{revision:f.revision,cmd});};
+  const acquire={type:'convert',id:'power-priest'};
+  await act(host,acquire);
+  const old=f.revision, take={type:'send-priest',id:'air',slot:0};
+  await act(host,take);
+  assert.deepEqual(f.state.cultOrders.air,['witches',null,null,null]);
+  assert.equal(f.state.players.witches.cult.air,5);
+  await guest.send('action',{revision:old,cmd:take},409);
+  await act(guest,acquire);
+  await guest.send('action',{revision:f.revision,cmd:take},400);
+  const validated=await host.send('state');
+  assert.equal(validated.revision,f.revision);
+  assert.deepEqual(validated.state,f.state);
+  await act(guest,{...take,slot:1,after:true});
+  assert.deepEqual(f.state.cultOrders.air,['witches','engineers',null,null]);
+  assert.equal(f.state.phase,'after');
+  assert.equal(model.actor(f.state),'engineers');
+  assert.equal(model.priestSupply(f.state,'engineers'),6);
+  guest.forgetToken();
+  await guest.send('state',undefined,401);
+  const back=await guest.send('recover',{});
+  assert.equal(back.revision,f.revision);
+  assert.deepEqual(back.state,f.state);
+  await host.send('action',{revision:f.revision,cmd:{type:'finish'}},403);
+  await guest.send('action',{revision:f.revision,cmd:{...take,slot:2}},400);
+  const priorCount=f.state.actions.length;
+  await act(guest,{type:'finish'});
+  assert.ok(f.state.actions.length>priorCount+1,'the server acted for the third, computer-controlled seat');
+  assert.deepEqual((await host.send('state')).state,f.state);
+  assert.deepEqual(model.decode(model.encode(f.state)),f.state);
+});

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183e34">
+  <title>森林边境 · 神秘大地</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="../../assets/classic-v1.0.1/catalog.js"></script>
+  <script defer src="../../src/art.js"></script>
+  <script defer src="./model.js"></script>
+  <script defer src="../../src/hex-board.js"></script>
+  <script defer src="./board-view.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 2.7 6.4M3 4v6h6"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></symbol>
+    <symbol id="i-log" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v17H6a2 2 0 0 1 0-4h13M4 5v13m4-11h7m-7 4h5"/></symbol>
+    <symbol id="i-factions" viewBox="0 0 24 24"><path d="M4 21V4m0 1c5-4 10 4 16 0v12c-6 4-11-4-16 0"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><img data-art="green-sanctuary" alt=""></span>
+        <div><h1>神秘大地</h1><span class="latin-title" lang="en">Terra Mystica</span></div>
+      </div>
+      <div class="table-tools" role="group" aria-label="棋局管理">
+        <span id="saveStatus" role="status"></span>
+        <button type="button" id="undo" class="icon-button" title="撤回上一步" aria-label="撤回上一步"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg></button>
+        <button type="button" id="restart" class="icon-button" title="重新开局" aria-label="重新开局"><svg class="icon" aria-hidden="true"><use href="#i-restart"/></svg></button>
+        <span class="tool-divider" aria-hidden="true"></span>
+        <button type="button" id="exportSave" class="icon-button" title="导出存档" aria-label="导出存档"><svg class="icon" aria-hidden="true"><use href="#i-export"/></svg></button>
+        <button type="button" id="importSave" class="icon-button" title="导入存档" aria-label="导入存档"><svg class="icon" aria-hidden="true"><use href="#i-import"/></svg></button>
+        <input type="file" id="saveFile" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </header>
+
+  <main class="desk">
+    <div class="desk-heading">
+      <div class="desk-title"><h2>森林边境</h2><span class="scenario-tag">固定局面</span></div>
+      <span id="progressLabel" aria-live="polite"></span>
+    </div>
+    <div class="desk-grid">
+      <section class="map-section" aria-labelledby="map-title">
+        <div class="section-head map-head">
+          <h3 id="map-title"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>战局地图</h3>
+          <div class="map-legend" aria-label="地块图例">
+            <span><i class="legend-icon legal-icon"></i>可建造</span>
+            <span><i class="legend-icon selected-icon"></i>已选中</span>
+          </div>
+        </div>
+        <div class="map-field">
+          <i class="corner nw" aria-hidden="true"></i><i class="corner ne" aria-hidden="true"></i>
+          <i class="corner sw" aria-hidden="true"></i><i class="corner se" aria-hidden="true"></i>
+          <svg id="board" role="group" aria-label="森林边境六角地图"></svg>
+        </div>
+      </section>
+
+      <aside class="rail">
+        <section class="action-panel" aria-labelledby="actionTitle">
+          <div class="action-head"><span class="turn-mark" aria-hidden="true"></span><span id="phaseLabel">行动阶段</span></div>
+          <h3 id="actionTitle" aria-live="polite">建造住宅</h3>
+          <p id="actionDetail" aria-live="polite"></p>
+          <div class="action-buttons">
+            <button type="button" id="mainAction" class="primary">建造住宅</button>
+            <button type="button" id="declineAction" class="secondary" hidden>放弃</button>
+          </div>
+        </section>
+        <section class="factions-section" aria-labelledby="factions-title">
+          <div class="section-head"><h3 id="factions-title"><svg class="icon" aria-hidden="true"><use href="#i-factions"/></svg>对局阵营</h3></div>
+          <div id="players"></div>
+        </section>
+      </aside>
+
+      <section class="log-section" aria-labelledby="log-title">
+        <div class="section-head"><h3 id="log-title"><svg class="icon" aria-hidden="true"><use href="#i-log"/></svg>行动日志</h3></div>
+        <ol id="logList" role="log" aria-label="行动记录" aria-live="polite"></ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

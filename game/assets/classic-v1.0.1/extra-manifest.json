@@ -1,0 +1,324 @@
+{
+  "entries": [
+    {
+      "id": "white-dwelling",
+      "sprite": "sprites/extra/white-dwelling.png",
+      "spriteSha256": "3d3f5004388b605fd316a8e35ae9203b30bbbcee20017160edac35ea424a512e"
+    },
+    {
+      "id": "white-trading-post",
+      "sprite": "sprites/extra/white-trading-post.png",
+      "spriteSha256": "6b216b269eb220642c494384f1b5c4dbca60c288f0bba7642262dff78594299a"
+    },
+    {
+      "id": "white-temple",
+      "sprite": "sprites/extra/white-temple.png",
+      "spriteSha256": "1a5ca77a1f1ca8b24ea82e49c92f8089cc9eab079a05de14b5636e023c77607a"
+    },
+    {
+      "id": "white-stronghold",
+      "sprite": "sprites/extra/white-stronghold.png",
+      "spriteSha256": "febffba1b02be5e7d68d36ed9793fe26cfca2b406bc096842a4d171400795535"
+    },
+    {
+      "id": "white-sanctuary",
+      "sprite": "sprites/extra/white-sanctuary.png",
+      "spriteSha256": "2fe9bc29eab1d6da49f77d5c951ebd4722eb92ac8effeadc6ab273f2428b0eba"
+    },
+    {
+      "id": "white-bridge",
+      "sprite": "sprites/extra/white-bridge.png",
+      "spriteSha256": "179a6b39a88cf85808917b7418af94e488e8d619d8a5ba9e9fec1049df8df202"
+    },
+    {
+      "id": "white-priest",
+      "sprite": "sprites/extra/white-priest.png",
+      "spriteSha256": "faaf7fdc740a13c89623c73fd3288bf2a12c29bbcdde5aac936af7edb9123df4"
+    },
+    {
+      "id": "disc-white",
+      "sprite": "sprites/extra/disc-white.png",
+      "spriteSha256": "304b03f3d9192ccc98b65e433b5f0ea8e979c33ac5be8ad9f9a283d36977917d"
+    },
+    {
+      "id": "orange-dwelling",
+      "sprite": "sprites/extra/orange-dwelling.png",
+      "spriteSha256": "a4967bd28e2fc3569b4e5946ec51b59fee9b8db40b1daac7a28ac513a004b3cd"
+    },
+    {
+      "id": "orange-trading-post",
+      "sprite": "sprites/extra/orange-trading-post.png",
+      "spriteSha256": "38d34484d1690be250435f119ef6bdc83a71bd4fb94c82751b1391cfc2af96b4"
+    },
+    {
+      "id": "orange-temple",
+      "sprite": "sprites/extra/orange-temple.png",
+      "spriteSha256": "2c4c35d4d78da1acb5560195c13c83bcb0d69bc71fdd2b28ff53f21df9b19b4c"
+    },
+    {
+      "id": "orange-stronghold",
+      "sprite": "sprites/extra/orange-stronghold.png",
+      "spriteSha256": "54d4b746c5c19a37a903fc8c2852fa21af6f42611c8628e35980c42b9e724ac9"
+    },
+    {
+      "id": "orange-sanctuary",
+      "sprite": "sprites/extra/orange-sanctuary.png",
+      "spriteSha256": "0d325b87ac1224cd582c57aa41e649eb83b91e436206832351638e22faf53b63"
+    },
+    {
+      "id": "orange-bridge",
+      "sprite": "sprites/extra/orange-bridge.png",
+      "spriteSha256": "e8b65d99dedb836b28c168d496f34294e6a06048b4c20c858d16357f91a114d1"
+    },
+    {
+      "id": "orange-priest",
+      "sprite": "sprites/extra/orange-priest.png",
+      "spriteSha256": "32be1823eb0ca53a81d9d96ee08d6ed3ab9dc2842f1a25d5ce8ac71ce82f7f47"
+    },
+    {
+      "id": "disc-orange",
+      "sprite": "sprites/extra/disc-orange.png",
+      "spriteSha256": "06d893818a2ea1799635b5c85e0a51ca02706f0837419639b87b5fc4cc2c4ac4"
+    },
+    {
+      "id": "faction-bust-ice-maidens",
+      "sprite": "sprites/extra/faction-bust-ice-maidens.png",
+      "spriteSha256": "9af237b8f09ea61a26edec479f2532454417c1dc84abf9e625ad82e5878b4430"
+    },
+    {
+      "id": "faction-bust-yetis",
+      "sprite": "sprites/extra/faction-bust-yetis.png",
+      "spriteSha256": "9af237b8f09ea61a26edec479f2532454417c1dc84abf9e625ad82e5878b4430"
+    },
+    {
+      "id": "faction-bust-acolytes",
+      "sprite": "sprites/extra/faction-bust-acolytes.png",
+      "spriteSha256": "e2c45c38e509ab96f2065679094ff67943d5ea08633e383dbd6ea09e728b4548"
+    },
+    {
+      "id": "faction-bust-dragonlords",
+      "sprite": "sprites/extra/faction-bust-dragonlords.png",
+      "spriteSha256": "e2c45c38e509ab96f2065679094ff67943d5ea08633e383dbd6ea09e728b4548"
+    },
+    {
+      "id": "faction-bust-shapeshifters",
+      "sprite": "sprites/extra/faction-bust-shapeshifters.png",
+      "spriteSha256": "ffbb35972fbdd2d3bd64f1dac8b261e4b3187dd08eeb5c137b13f5134b8f041a"
+    },
+    {
+      "id": "faction-bust-riverwalkers",
+      "sprite": "sprites/extra/faction-bust-riverwalkers.png",
+      "spriteSha256": "ca85048d44e5413264bc185b9acb4090d2189e0255b5cc507f9cfd4e0a49c074"
+    },
+    {
+      "id": "faction-bust-architects",
+      "sprite": "sprites/extra/faction-bust-architects.png",
+      "spriteSha256": "ee41846cc901b87c67c47b19c4bcf386187591d56cc8eb7459363fa9e562c6f9"
+    },
+    {
+      "id": "faction-bust-archivists",
+      "sprite": "sprites/extra/faction-bust-archivists.png",
+      "spriteSha256": "7f9b3babd9355358e89261241adf95d591fabe7da3d95e7ed7743b51f9972157"
+    },
+    {
+      "id": "faction-bust-atlanteans",
+      "sprite": "sprites/extra/faction-bust-atlanteans.png",
+      "spriteSha256": "e1ebd9294309edc75cdf3810bc21ec3460b6c79b8a880160eb46e72d89dbe373"
+    },
+    {
+      "id": "faction-bust-chash-dallah",
+      "sprite": "sprites/extra/faction-bust-chash-dallah.png",
+      "spriteSha256": "3ef688898c02a61ca6e26360ebb8e34cab92ae3ab1904c4992c7515f8ebbfd82"
+    },
+    {
+      "id": "faction-bust-children-of-the-wyrm",
+      "sprite": "sprites/extra/faction-bust-children-of-the-wyrm.png",
+      "spriteSha256": "00e86b3e1e2e526b1e8b3a9e4725e2e13e50fa25534f043b94450298f8808785"
+    },
+    {
+      "id": "faction-bust-conspirators",
+      "sprite": "sprites/extra/faction-bust-conspirators.png",
+      "spriteSha256": "bb41221ed06d5df893a4acffaef4d850d4f681b89d8023e23038d40be53838b7"
+    },
+    {
+      "id": "faction-bust-djinn",
+      "sprite": "sprites/extra/faction-bust-djinn.png",
+      "spriteSha256": "d1901bcba7bf51e606798cd60b6b4557e11d1ce8ef998c75a0052812f143c6d7"
+    },
+    {
+      "id": "faction-bust-dynion-geifr",
+      "sprite": "sprites/extra/faction-bust-dynion-geifr.png",
+      "spriteSha256": "0a371e12e2694fe79be213e8243d246cf513f64da6d0826a0deff07d8c91a2b8"
+    },
+    {
+      "id": "faction-bust-enlightened",
+      "sprite": "sprites/extra/faction-bust-enlightened.png",
+      "spriteSha256": "92cf843d08c869e421ba067f37e417e6f26a9652436e4c218a1f4c14268a4abc"
+    },
+    {
+      "id": "faction-bust-goblins",
+      "sprite": "sprites/extra/faction-bust-goblins.png",
+      "spriteSha256": "21e4c93901fd7621469db2ca665bad484daea9915b06fc225c0328dda7d1b4a4"
+    },
+    {
+      "id": "faction-bust-prospectors",
+      "sprite": "sprites/extra/faction-bust-prospectors.png",
+      "spriteSha256": "fb93502b54b105eabeebf7325c3c9f0703d3cbb39f9824f62baee8d3872dc362"
+    },
+    {
+      "id": "faction-bust-time-travelers",
+      "sprite": "sprites/extra/faction-bust-time-travelers.png",
+      "spriteSha256": "8073db3a488f338ff4f92f18ab680cfb58fd56269faf09397dddfa2a8bea41b9"
+    },
+    {
+      "id": "faction-bust-treasurers",
+      "sprite": "sprites/extra/faction-bust-treasurers.png",
+      "spriteSha256": "a67d6df8318446afdd03168852e780bf5ef0e7fdc370f961a9bc15f0f455a6e0"
+    },
+    {
+      "id": "faction-bust-wisps",
+      "sprite": "sprites/extra/faction-bust-wisps.png",
+      "spriteSha256": "1b14cc441d514d786e8abd31154173d47905f4f7bc4df30b03a72a8914972751"
+    },
+    {
+      "id": "faction-bust-selkies",
+      "sprite": "sprites/extra/faction-bust-selkies.png",
+      "spriteSha256": "9af237b8f09ea61a26edec479f2532454417c1dc84abf9e625ad82e5878b4430"
+    },
+    {
+      "id": "faction-bust-snow-shamans",
+      "sprite": "sprites/extra/faction-bust-snow-shamans.png",
+      "spriteSha256": "9af237b8f09ea61a26edec479f2532454417c1dc84abf9e625ad82e5878b4430"
+    },
+    {
+      "id": "faction-bust-firewalkers",
+      "sprite": "sprites/extra/faction-bust-firewalkers.png",
+      "spriteSha256": "e2c45c38e509ab96f2065679094ff67943d5ea08633e383dbd6ea09e728b4548"
+    },
+    {
+      "id": "faction-bust-kingdom-of-ember",
+      "sprite": "sprites/extra/faction-bust-kingdom-of-ember.png",
+      "spriteSha256": "e2c45c38e509ab96f2065679094ff67943d5ea08633e383dbd6ea09e728b4548"
+    },
+    {
+      "id": "faction-bust-geologists",
+      "sprite": "sprites/extra/faction-bust-geologists.png",
+      "spriteSha256": "4ddfe6ba131c2691f3b2057bcdfc618e46808b86b4f74e2befb514c738f7d787"
+    },
+    {
+      "id": "faction-bust-changelings",
+      "sprite": "sprites/extra/faction-bust-changelings.png",
+      "spriteSha256": "77872aae2286b30fcea2cd2c831611362220e40c8eddb8457a650bdf7e506bcf"
+    },
+    {
+      "id": "ms-r01",
+      "sprite": "sprites/extra/ms-r01.png",
+      "spriteSha256": "38d2aa394895598b5da4e1c9bbba163f7cf7072ac104eb8a8aa6fa5505d8db10"
+    },
+    {
+      "id": "ms-r02",
+      "sprite": "sprites/extra/ms-r02.png",
+      "spriteSha256": "5e106c4749ca8a87d8562a7074a0ef9e6e7c91211b823891c7984ce5c8d680d4"
+    },
+    {
+      "id": "ms-r03",
+      "sprite": "sprites/extra/ms-r03.png",
+      "spriteSha256": "e9547310856df92a1103b5bd1539eafcce4789ae8627594d13c4b079193ae954"
+    },
+    {
+      "id": "ms-r04",
+      "sprite": "sprites/extra/ms-r04.png",
+      "spriteSha256": "a266b3fc6523dd03b0c3e697859f7e38f1703094b3c1320078160ecc5fa67ad8"
+    },
+    {
+      "id": "ms-r05",
+      "sprite": "sprites/extra/ms-r05.png",
+      "spriteSha256": "7c95b69d764f5c0f0ab111923e41856780f35ba31f56feb877e551aa8d880490"
+    },
+    {
+      "id": "ms-r06",
+      "sprite": "sprites/extra/ms-r06.png",
+      "spriteSha256": "56cc12e4c46458fdb129b0d51ae2dc32223035ec13f808dba059ecf1c780163f"
+    },
+    {
+      "id": "ms-r07",
+      "sprite": "sprites/extra/ms-r07.png",
+      "spriteSha256": "67cd6d664e67dfa5ba841df62fbb8844d8ebd5701c5ee3c84d0a07d49900c3a3"
+    },
+    {
+      "id": "ms-r08",
+      "sprite": "sprites/extra/ms-r08.png",
+      "spriteSha256": "9d7c7f8ef329a141c2792757cfa6cedd42e54a96f1784367a58e6435912b41e8"
+    },
+    {
+      "id": "ms-r09",
+      "sprite": "sprites/extra/ms-r09.png",
+      "spriteSha256": "e726fe2715fa2496f458c4b735f64e4a6d53e441f2030509c18e86081e283a85"
+    },
+    {
+      "id": "ms-r10",
+      "sprite": "sprites/extra/ms-r10.png",
+      "spriteSha256": "94b5930f57bb5304f925895e003fbad5655c49ad5288c495f49bd07d28e3d5cf"
+    },
+    {
+      "id": "ms-r11",
+      "sprite": "sprites/extra/ms-r11.png",
+      "spriteSha256": "ff18203ebfd1d33142d482f169aa2a9ec12ea44e234e9df64ba30935e015f9ee"
+    },
+    {
+      "id": "ms-r12",
+      "sprite": "sprites/extra/ms-r12.png",
+      "spriteSha256": "96fec086090ab1230a0e8f9b64ba92fcbff87bb7c6982e2fd081a64558d92aec"
+    },
+    {
+      "id": "ms-b-trade",
+      "sprite": "sprites/extra/ms-b-trade.png",
+      "spriteSha256": "0199b38364d4bd9ff732efbd22a5c1ab7127d2f00bbb95e5326dc0cd7518d0ee"
+    },
+    {
+      "id": "ms-b-ships",
+      "sprite": "sprites/extra/ms-b-ships.png",
+      "spriteSha256": "ebcba206a8cdd533f79bd1bf30f8c4c23e9ae849694ba7d46af0c1535adf99b3"
+    },
+    {
+      "id": "ms-b-move",
+      "sprite": "sprites/extra/ms-b-move.png",
+      "spriteSha256": "433478edfece2139387494555112c5bf536d417a2d647d132720f08b1fdcc3c1"
+    },
+    {
+      "id": "ms-b-large",
+      "sprite": "sprites/extra/ms-b-large.png",
+      "spriteSha256": "c24e04e64db9423b5bf57447d654a155307a4f489b7fba38c04126d876433900"
+    },
+    {
+      "id": "ms-f-fire",
+      "sprite": "sprites/extra/ms-f-fire.png",
+      "spriteSha256": "5d3d381308e211e2cf0555f80ca63c599f75557d0d2cd4cacfe23c010a0e32c4"
+    },
+    {
+      "id": "ms-f-water",
+      "sprite": "sprites/extra/ms-f-water.png",
+      "spriteSha256": "ee83826ba4734aacbd5d2410e514517bfeba75553bcc2b0af6f6c3faba756669"
+    },
+    {
+      "id": "ms-f-earth",
+      "sprite": "sprites/extra/ms-f-earth.png",
+      "spriteSha256": "42744f0c7761dbd92b73b895a759b541a5521c91194d6fa6993c14ae76be388c"
+    },
+    {
+      "id": "ms-f-air",
+      "sprite": "sprites/extra/ms-f-air.png",
+      "spriteSha256": "d7f71d9b6b68f934188990b9da9dc836b164f920d86e4d894d1ce8e3afaa3ab1"
+    },
+    {
+      "id": "ms-t-shipping",
+      "sprite": "sprites/extra/ms-t-shipping.png",
+      "spriteSha256": "49f9e0fc3129a0839b92248c408bb105cda0c9c216fa3034dc304efada9e7032"
+    },
+    {
+      "id": "ms-t-ships",
+      "sprite": "sprites/extra/ms-t-ships.png",
+      "spriteSha256": "f6b75670d6d9d9774f9b7e808d711f0806c666e51c02db0303536c025249a429"
+    }
+  ]
+}

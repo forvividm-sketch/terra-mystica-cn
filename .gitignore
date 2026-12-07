@@ -1,0 +1,26 @@
+# Local workspaces, build staging, logs & local reference archives
+work/*
+!work/full-expansion-release-v1/
+work/full-expansion-release-v1/*
+!work/full-expansion-release-v1/package.ps1
+!work/full-expansion-release-v1/开局与联机说明.md
+!work/full-expansion-release-v1/开局与联机说明.html
+!work/atelier-art-v2/
+work/atelier-art-v2/*
+!work/atelier-art-v2/generate-all-art.cjs
+!work/atelier-art-v2/svg-templates.cjs
+
+outputs/
+HANDOFF.md
+debug.log
+*.log
+*.zip
+*.tmroom
+*.tmsave.json
+
+# Node / OS / Editor
+node_modules/
+.DS_Store
+Thumbs.db
+.env
+.env.*

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="110.8513" viewBox="0 0 128 110.8513" role="img"><title>游牧民</title>
+    <defs>
+      <clipPath id="land-nomads-clip"><path d="M32 0H96L128 55.4256 96 110.8513H32L0 55.4256Z"/></clipPath>
+      <radialGradient id="land-nomads-bg" cx="42%" cy="36%" r="68%">
+        <stop offset="0%" stop-color="#f0ca62"/><stop offset="100%" stop-color="#bd8924"/>
+      </radialGradient>
+    </defs>
+    <g clip-path="url(#land-nomads-clip)">
+      <rect x="0" y="0" width="128" height="110.8513" fill="url(#land-nomads-bg)"/>
+      
+        <path d="M-8 66 Q38 42 78 58 T136 50 V120 H-8 Z" fill="#d99f2e" opacity="0.7"/>
+        <path d="M-8 84 Q48 58 92 76 T138 70 V120 H-8 Z" fill="#b87d19" opacity="0.65"/>
+        <path d="M-4 66 Q38 42 78 58 M4 84 Q48 58 92 76" fill="none" stroke="#fff2b5" stroke-width="2" stroke-linecap="round"/>
+        <!-- Tiny Oasis Palm -->
+        <path d="M84 68 Q86 54 82 46" fill="none" stroke="#5e3d14" stroke-width="2" stroke-linecap="round"/>
+        <path d="M82 46 Q74 44 72 50 M82 46 Q82 38 88 40 M82 46 Q90 45 92 51" fill="none" stroke="#3c7a44" stroke-width="2" stroke-linecap="round"/>
+      
+    <g transform="translate(64 55)">
+      <circle r="24" fill="#231911" fill-opacity="0.45" stroke="#fae29c" stroke-width="2"/>
+      <polygon points="0,-18 16,-6 10,15 -10,15 -16,-6" fill="#e3b144" stroke="#3b2608" stroke-width="1.8"/>
+      <circle r="6" fill="#fff7cc"/>
+    </g>
+      <path d="M32 0H96L128 55.4256 96 110.8513H32L0 55.4256Z" fill="none" stroke="#241911" stroke-opacity="0.45" stroke-width="3"/>
+      <path d="M2 55.4 L33 2 H95" fill="none" stroke="#fff6dc" stroke-opacity="0.42" stroke-width="1.8"/>
+    </g>
+  </svg>

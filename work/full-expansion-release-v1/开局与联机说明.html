@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>神秘大地：开局与联机说明（全扩桌面版）</title><style>
+*{box-sizing:border-box}body{margin:0 auto;padding:28px 20px 50px;max-width:840px;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;color:#23292a;background:white}h1,h2{line-height:1.35}h1{font-size:30px}h2{margin-top:2em;font-size:22px;border-bottom:1px solid #ccd7d1;padding-bottom:6px}li{padding:.18em 0}ol,ul{padding-left:1.65em}code{font:inherit;font-weight:600;overflow-wrap:anywhere}p,li{overflow-wrap:anywhere}@media print{body{max-width:none;padding:0;font-size:11pt}h2{break-after:avoid}}
+</style></head><body><main>
+<h1>神秘大地：开局与联机说明（全扩桌面版）</h1>
+<p>先在 Windows 中右键 ZIP，选「全部解压」，再打开解压后的文件夹。保留整个 <code>game</code> 目录；不要从压缩包预览窗口单独运行脚本或网页。</p>
+<p><strong>单机</strong>：双击 <code>打开单机游戏.cmd</code>，也可用 Edge 或 Chrome 打开 <code>game/index.html</code>。单机不需要 Node.js、网络、账号或模型密钥。顶部右上角配有<strong>电脑速度档位按钮</strong>（可一键切换 <code>正常</code> / <code>慢速</code> / <code>快速</code> / <code>暂停</code>，切至「暂停」时出现 <code>▸ 单步</code> 按钮可逐手观看电脑落子）、<strong>音效开关（喇叭图标）</strong>与<strong>桌游氛围背景乐开关（音符图标）</strong>，内置纯离线合成的木质落子、铲土、金币、魔力充能、神庙钟声、建城号角音效与中世纪酒馆竖琴氛围乐，并带有落子回弹、金色波纹、得分飘字及轮次横幅动效。</p>
+<p><strong>桌面棋盘分区、终局分预测与对手回放留痕</strong>：桌面宽屏采用实体桌游分区——首屏左列为「回合奖励」、中间为「战局地图」与地形轮盘（悬停可高亮全图同色地形并查看铲费，右上点「收回两侧面板」可一键切换全屏大地图；左右及下方各面板均支持独立收回与展开）、右列上方为原版风格的「信仰轨」、下方为「顺位」与「选择行动」操作台；其下依次通栏排列「公共行动」、「挑板子」（奖励卷／恩惠／城镇公共池，领板阶段可直接点击选板）以及横排并列的「玩家面板 1–5」。「顺位」栏每位玩家实时显示<strong>终局估分与领跑皇冠（<code>估XX👑</code>）</strong>，点击右上「估分明细」可展开按总分排序的分项拆解（面板分、最大连通群、四教排名、余源折算、扩展终局牌及本轮待领让过分）。对手行动后，地图会以琥珀光圈标出<strong>刚动</strong>地块（触发吸魔时以紫金光圈标出 <code>⚡魔源</code> 并说明来源建筑），操作台同步汇总可点击定位的<strong>对手刚完成动态</strong>，轮到真人操作时还配有可独立收起的<strong>行动建议</strong>（点「定位此步」可一键预填推荐走法）。大地图支持键盘 <code>[</code> / <code>-</code> 缩小、<code>]</code> / <code>=</code> 放大、<code>0</code> 复位、<code>Ctrl + 滚轮</code> 缩放，放大后可直接用鼠标拖拽平移。</p>
+<p><strong>查看术语与派系</strong>：鼠标移到奖励卷、恩惠、城镇、轮计分或特殊地形名称上即可查看效果；键盘按 <code>Tab</code> 移到术语，按 <code>Esc</code> 收起说明。移到派系名称上可查看全部 40 个派系的固有能力与要塞能力（单人盒对手显示对应 Automa 派系牌说明）；移到宗教团四轨可查充魔节点、登顶条件与当轮奖励。</p>
+<p><strong>联机</strong>：只有开房电脑需要 Node.js（交付验证版本为 <strong>24.15.0</strong>）。在房主电脑终端输入 <code>node --version</code> 可检查；本包不含 Node.js，无需运行 <code>npm install</code>。来宾只需浏览器和能与房主互访的局域网连接。</p>
+<h2>单机开局与扩展模块</h2>
+<ol>
+<li>打开棋桌。要玩完整六轮，点棋桌上方「新经典局」「火与冰」或「海洋商人」。双扩同开：点「海洋商人」，再把「局面」设为「火与冰＋海洋商人 · 扩展六轮」。</li>
+<li><strong>独立五图与全扩开关</strong>：在「基础地图 · 随机牌组」或「火与冰」中，均可独立选用全部五张官方地图（基础原图、修订基础图、火冰地图、湖区地图、峡湾地图），无需强制开启海洋商人；勾选「启用特殊地形」可加入迷你扩展全部 <strong>20 种专属特殊地形</strong>；勾选「启用出版粉丝派系」可在基础／海商局加入 <strong>14 个基础粉丝派系</strong>（共 28 族），或在火与冰／双扩局及纸面竞拍中加入全部 <strong>20 个出版粉丝派系</strong>（共 40 族）。</li>
+<li>设置真人数、电脑数和派系。普通局合计 <strong>2–5 席</strong>，每个电脑席可独立选「简单」「标准」或「困难」。确认新局会替换本地旧进度；取消设置保留原棋局。</li>
+<li><strong>可选大模型 AI</strong>：在本机「人机」模式点顶部「大模型 AI」，可填入兼容 OpenAI Chat Completions 的接口地址、模型名与密钥（支持本地 Ollama / vLLM 或云端接口）接管「困难」电脑席位；超时、断网或返回异常时自动回退内置困难 AI，密钥仅保存在当前浏览器本地，不写入棋谱存档。</li>
+</ol>
+<p><strong>按单人盒规则玩</strong>：点「单人盒」，选择扩展、真人席、Automa 派系和五档难度之一，再点「开始单人局」。两名真人同机或局域网时，固定由简朴族担任第三席。</p>
+<p><strong>单机续玩与多档存档管理</strong>：每走一步都会自动保存在本机，直接关闭网页下次用同一浏览器打开即可续玩。若想同时留存多盘残局、跨浏览器续玩或发给朋友接着推演，点棋桌上方「存档管理」即可：<strong>保存新档</strong>到多槽位列表（新开别局或重开时还会自动将上一局未完进度留存在 <code>[自动备份]</code> 槽位）、随时一键<strong>载入／覆盖</strong>，或<strong>导出 <code>.tmsave.json</code> 存档文件／复制 <code>TMSAVE1:</code> 存档码</strong>粘贴导入。注意：开局面板里的「局号」仅是随机发牌种子（重现相同初始牌面），保存中途走子进度请使用「存档管理」。</p>
+<h2>局域网开局</h2>
+<ol>
+<li>房主双击 <code>启动局域网房间.cmd</code>，保持终端窗口打开。在房主电脑浏览器打开终端「房主在这台电脑打开」后的地址，点「领取房主席位」。</li>
+<li>房主在「席位安排」为每位来宾留一个「等待加入」席；其余设为「简单电脑」「标准电脑」「困难电脑」或「关闭」。将大厅的<strong>访客地址</strong>和<strong>六位房间配对码</strong>告知同网来宾（<code>127.0.0.1</code> 回环地址仅供房主本机使用）。</li>
+<li>来宾在各自设备浏览器打开访客地址，选择「加入席位」，输入六位配对码，点「加入房间」。</li>
+<li>房主选定局面、地图及特殊地形／粉丝派系开关，待开放席全部就位后点「开始联机对局」。若大厅<strong>恰有一名来宾入座</strong>，也可点「单人盒：两名真人＋简朴族」开启三席合作对抗局。</li>
+</ol>
+<h2>续局与换房主</h2>
+<p><strong>同机重开房间</strong>：房主收到最后一步成功回应后可在终端按 <code>Ctrl+C</code>，默认桌自动保存在 <code>%LOCALAPPDATA%\TerraMystica\lan\room.json</code>。再次运行同一启动脚本，房主从房主地址领回原席，并将「待领回席位」显示的各席<strong>一次性恢复码</strong>分别交给对应来宾领回原席。</p>
+<p><strong>换电脑或由原来宾接任</strong>：</p>
+<ol>
+<li>原房主打开 <code>管理局域网存档.cmd</code>，选 <strong>3</strong> 建立命名备份，再选 <strong>5</strong> 导出为 <code>.tmroom</code> 文件。</li>
+<li>在装有同版游戏和 Node.js 的新房主电脑打开 <code>管理局域网存档.cmd</code>，选 <strong>6</strong> 预览并导入，可按回车保留原房主或输入原来宾编号接任房主，再填写新桌名。</li>
+<li>选 <strong>1</strong> 打开导入的新桌，接任者从房主地址领回原派系，其余真人凭新房主发出的恢复码从访客地址领回原席。</li>
+</ol>
+<h2>常见情况</h2>
+<ul>
+<li><strong>来宾打不开页面</strong>：确认房主终端仍在运行，复制的是访客地址而非房主回环地址；双方接入同一可信私网并避开访客 Wi-Fi 隔离。</li>
+<li><strong>「开始联机对局」点不了</strong>：检查是否仍有无人入座的「等待加入」席；请来宾加入，或将空席改为电脑或关闭。</li>
+<li><strong>默认端口已占用</strong>：打开 <code>管理局域网存档.cmd</code>，选 <strong>1</strong>，在端口提示处输入 <code>0</code> 自动分配空闲端口。</li>
+</ul>
+<p>开房服务仅供可信私网。不做公网端口转发，不需要关闭系统防火墙；配对码和各席恢复码仅在牌桌成员之间传递。</p>
+</main></body></html>

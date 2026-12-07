@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img"><title>耕土纪</title><desc>行动计分：每用 1 铲得 2 分；轮末：每 1 地教得 1 币；末轮不发轮末奖</desc>
+      <rect x="14" y="28" width="228" height="200" rx="18" fill="#f5e9ce" stroke="#9e7832" stroke-width="7"/>
+      <path d="M128 34 V222" stroke="#9e7832" stroke-width="4" stroke-dasharray="6 4"/>
+      <rect x="22" y="36" width="212" height="40" rx="10" fill="#213d2d"/>
+      <text x="128" y="63" text-anchor="middle" font-family="'Songti SC', Georgia, serif" font-size="22" font-weight="700" fill="#fae6b0">耕土纪</text>
+      <!-- Left: Action VP Shield -->
+      <polygon points="74,94 110,110 104,166 74,188 44,166 38,110" fill="#2c5740" stroke="#d9ab43" stroke-width="4"/>
+      <text x="74" y="150" text-anchor="middle" font-family="Georgia, sans-serif" font-size="34" font-weight="700" fill="#fff5c4">+2</text>
+      <text x="74" y="210" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#3d2c18">行动计分</text>
+      <!-- Right: Cult End-of-Round Reward -->
+      <circle cx="182" cy="140" r="40" fill="#87622b" stroke="#fae29c" stroke-width="4.5"/>
+      <text x="182" y="150" text-anchor="middle" font-family="'Songti SC', serif" font-size="26" font-weight="700" fill="#ffffff">地教</text>
+      <text x="182" y="210" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#3d2c18">轮末奖励</text>
+    </svg>

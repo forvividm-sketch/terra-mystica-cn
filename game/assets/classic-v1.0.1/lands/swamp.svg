@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="110.8513" viewBox="0 0 128 110.8513" role="img"><title>沼泽</title>
+    <defs>
+      <clipPath id="land-swamp-clip"><path d="M32 0H96L128 55.4256 96 110.8513H32L0 55.4256Z"/></clipPath>
+      <radialGradient id="land-swamp-bg" cx="42%" cy="36%" r="68%">
+        <stop offset="0%" stop-color="#595063"/><stop offset="100%" stop-color="#2d2736"/>
+      </radialGradient>
+    </defs>
+    <g clip-path="url(#land-swamp-clip)">
+      <rect x="0" y="0" width="128" height="110.8513" fill="url(#land-swamp-bg)"/>
+      
+        <ellipse cx="64" cy="66" rx="42" ry="18" fill="#23383b" opacity="0.8"/>
+        <ellipse cx="58" cy="64" rx="26" ry="9" fill="none" stroke="#75a39e" stroke-width="1.2" opacity="0.6"/>
+        <!-- Gnarled Cypress & Reeds -->
+        <path d="M38 74 C40 56, 34 44, 28 36 M40 56 L50 44 M39 50 L30 46" fill="none" stroke="#221c26" stroke-width="3" stroke-linecap="round"/>
+        <path d="M86 72 V54 M90 74 V56 M82 74 V58" stroke="#6d8c5e" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="52" cy="48" r="2.5" fill="#b8ffdb" opacity="0.85"/>
+        <circle cx="74" cy="54" r="2" fill="#b8ffdb" opacity="0.75"/>
+      
+      <path d="M32 0H96L128 55.4256 96 110.8513H32L0 55.4256Z" fill="none" stroke="#241911" stroke-opacity="0.45" stroke-width="3"/>
+      <path d="M2 55.4 L33 2 H95" fill="none" stroke="#fff6dc" stroke-opacity="0.42" stroke-width="1.8"/>
+    </g>
+  </svg>

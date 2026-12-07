@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="110.8513" viewBox="0 0 128 110.8513" role="img"><title>群居族</title>
+    <defs>
+      <clipPath id="land-swarmlings-clip"><path d="M32 0H96L128 55.4256 96 110.8513H32L0 55.4256Z"/></clipPath>
+      <radialGradient id="land-swarmlings-bg" cx="42%" cy="36%" r="68%">
+        <stop offset="0%" stop-color="#5c97cf"/><stop offset="100%" stop-color="#285a8c"/>
+      </radialGradient>
+    </defs>
+    <g clip-path="url(#land-swarmlings-clip)">
+      <rect x="0" y="0" width="128" height="110.8513" fill="url(#land-swarmlings-bg)"/>
+      
+        <ellipse cx="64" cy="56" rx="44" ry="28" fill="#1e4975" opacity="0.65"/>
+        <ellipse cx="64" cy="56" rx="34" ry="20" fill="#3a7ab8" stroke="#9fd4ff" stroke-width="1.4" opacity="0.85"/>
+        <path d="M44 54 Q54 50 64 54 T84 54 M48 63 Q58 59 68 63" fill="none" stroke="#d9f2ff" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+        <ellipse cx="78" cy="48" rx="9" ry="5" fill="#4c8754" stroke="#f0e2be" stroke-width="1.2"/>
+      
+    <g transform="translate(64 55)">
+      <circle r="24" fill="#231911" fill-opacity="0.45" stroke="#fae29c" stroke-width="2"/>
+      <polygon points="0,-18 16,-6 10,15 -10,15 -16,-6" fill="#e3b144" stroke="#3b2608" stroke-width="1.8"/>
+      <circle r="6" fill="#fff7cc"/>
+    </g>
+      <path d="M32 0H96L128 55.4256 96 110.8513H32L0 55.4256Z" fill="none" stroke="#241911" stroke-opacity="0.45" stroke-width="3"/>
+      <path d="M2 55.4 L33 2 H95" fill="none" stroke="#fff6dc" stroke-opacity="0.42" stroke-width="1.8"/>
+    </g>
+  </svg>
